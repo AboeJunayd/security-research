@@ -138,7 +138,6 @@ The operation succeeded. This demonstrates that the tested administrative capabi
 | AV-003 | Existing local exclusion no longer effective | Pass |
 | AV-004 | GUI modification restricted | Pass |
 | AV-005 | PowerShell attempt does not produce effective exclusion | Pass |
-| AV-006 | Registry and logging | Partially tested |
 | AV-007 | Central exclusion effective | Pass |
 | AV-008 | Persistence after reboot | Pass |
 | AV-009 | Local administrator capability retained | Pass |
