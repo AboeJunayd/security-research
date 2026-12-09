@@ -25,8 +25,9 @@ A harmless text file was created at `C:\DefenderLab\test.txt` and added as a fil
 ```powershell
 Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
 ```
+<img width="1551" height="972" alt="image" src="https://github.com/user-attachments/assets/0cdd3aea-fdc2-4928-ac83-3d7e562832e4" />
 
-![Baseline exclusion](screenshots/baseline.png)
+
 
 To distinguish a configured exclusion from an effective one, the Defender command-line utility was used:
 
@@ -35,7 +36,8 @@ To distinguish a configured exclusion from an effective one, the Defender comman
     -CheckExclusion -Path "C:\DefenderLab\test.txt"
 ```
 
-![Baseline effective exclusion](screenshots/baseline-check.png)
+<img width="1927" height="324" alt="image" src="https://github.com/user-attachments/assets/a316bda2-7d6b-4457-a494-bd9d8de96eea" />
+
 
 Defender reported `is excluded` (exit code 0). This reproduced the security gap in the lab. It does not imply that all Defender or EDR capabilities were disabled.
 
@@ -68,25 +70,29 @@ Expected registry value: `REG_DWORD 0x1`. The lab also confirmed the setting was
 
 After applying the policy, the original test file was checked again using `MpCmdRun.exe -CheckExclusion`. Defender returned `is not excluded` (exit code 1).
 
-![Local exclusion no longer effective](screenshots/local-check.png)
+<img width="1921" height="164" alt="image" src="https://github.com/user-attachments/assets/b274a1ff-30a8-4b15-8371-1bb1734d58c7" />
+
 
 ### 6.2 Windows Security interface
 
 The option to add an exclusion was disabled. Windows Security displayed a message stating that changing exclusions had been disabled by the administrator.
 
-![GUI restriction](screenshots/gui-blocked.png)
+<img width="1592" height="1251" alt="image" src="https://github.com/user-attachments/assets/1ba5c5de-c667-436c-8d79-1dc2049a2812" />
+
 
 ### 6.3 PowerShell validation
 
 A local exclusion was attempted through PowerShell. Although the command returned no error, `Get-MpPreference` did not list the path and `MpCmdRun.exe` confirmed it was not excluded. A successful-looking command is not sufficient evidence that the effective security configuration changed.
 
-![PowerShell validation](screenshots/powershell-check.png)
+<img width="1909" height="371" alt="image" src="https://github.com/user-attachments/assets/1527f284-dfa3-4f4a-8420-f51dfaf1f161" />
+
 
 ### 6.4 Registry and logging
 
 A local registry entry for the test path was still visible during the investigation. This alone does not establish an effective exclusion.
 
-![Local registry entry](screenshots/registry-entry.png)
+<img width="1069" height="165" alt="image" src="https://github.com/user-attachments/assets/2016012b-4ea7-416c-ab31-8f3632ce5a50" />
+
 
 Defender Operational event ID 5007 recorded the original exclusion and the policy change from 0 to 1. Direct registry manipulation was not fully tested. Registry telemetry should therefore be interpreted alongside effective configuration checks, rather than treated as proof that antivirus scanning was bypassed.
 
@@ -100,7 +106,8 @@ In production, use only explicitly approved paths; the lab paths are examples, n
 
 Check both paths using the Defender command-line utility as shown in section 4. The local test file returned `is not excluded` (1), while the centrally managed test file returned `is excluded` (0).
 
-![Central versus local exclusion](screenshots/central-check.png)
+<img width="1886" height="356" alt="image" src="https://github.com/user-attachments/assets/c685a0be-7877-44b8-bd8f-d33974543499" />
+
 
 ### 6.6 Persistence after reboot
 
@@ -111,7 +118,8 @@ Get-MpComputerStatus | Select-Object AMRunningMode, `
     AntivirusEnabled, RealTimeProtectionEnabled, IsTamperProtected
 ```
 
-![Post-reboot validation](screenshots/reboot.png)
+<img width="1894" height="912" alt="image" src="https://github.com/user-attachments/assets/2f476dbf-ce9c-4cfa-acf3-5d5795e15a9c" />
+
 
 Defender was in Normal mode, with antivirus, real-time protection and tamper protection enabled.
 
@@ -125,7 +133,8 @@ Get-LocalGroup -Name "Lab-AdminValidation"
 Remove-LocalGroup -Name "Lab-AdminValidation"
 ```
 
-![Administrative operation](screenshots/admin-validation.png)
+<img width="1147" height="545" alt="image" src="https://github.com/user-attachments/assets/1a32858d-afc8-40b6-82de-5c92e46b1c68" />
+
 
 The operation succeeded. This demonstrates that the tested administrative capability was retained, not that every developer workload will remain unaffected.
 
